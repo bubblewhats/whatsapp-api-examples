@@ -1,0 +1,476 @@
+{
+ "device": [
+  {
+   "name": "sendMessage",
+   "method": "POST",
+   "path": "/send-message"
+  },
+  {
+   "name": "sendImage",
+   "method": "POST",
+   "path": "/send-image"
+  },
+  {
+   "name": "sendVideo",
+   "method": "POST",
+   "path": "/send-video"
+  },
+  {
+   "name": "sendGif",
+   "method": "POST",
+   "path": "/send-gif"
+  },
+  {
+   "name": "sendAudio",
+   "method": "POST",
+   "path": "/send-audio"
+  },
+  {
+   "name": "sendVoiceNote",
+   "method": "POST",
+   "path": "/send-voice-note"
+  },
+  {
+   "name": "sendDocument",
+   "method": "POST",
+   "path": "/send-doc"
+  },
+  {
+   "name": "sendSticker",
+   "method": "POST",
+   "path": "/send-sticker"
+  },
+  {
+   "name": "sendVideoNote",
+   "method": "POST",
+   "path": "/send-video-note"
+  },
+  {
+   "name": "sendContact",
+   "method": "POST",
+   "path": "/send-contact"
+  },
+  {
+   "name": "sendLocation",
+   "method": "POST",
+   "path": "/send-location"
+  },
+  {
+   "name": "sendLink",
+   "method": "POST",
+   "path": "/send-link"
+  },
+  {
+   "name": "sendPoll",
+   "method": "POST",
+   "path": "/send-poll"
+  },
+  {
+   "name": "sendButtons",
+   "method": "POST",
+   "path": "/send-buttons"
+  },
+  {
+   "name": "sendList",
+   "method": "POST",
+   "path": "/send-list"
+  },
+  {
+   "name": "sendCarousel",
+   "method": "POST",
+   "path": "/send-carousel"
+  },
+  {
+   "name": "sendPixCopyPaste",
+   "method": "POST",
+   "path": "/send-pix-copy-paste"
+  },
+  {
+   "name": "sendPaymentRequest",
+   "method": "POST",
+   "path": "/send-payment-request"
+  },
+  {
+   "name": "sendEvent",
+   "method": "POST",
+   "path": "/send-event"
+  },
+  {
+   "name": "sendReaction",
+   "method": "POST",
+   "path": "/send-reaction"
+  },
+  {
+   "name": "removeReaction",
+   "method": "POST",
+   "path": "/remove-reaction"
+  },
+  {
+   "name": "deleteMessage",
+   "method": "POST",
+   "path": "/delete-message"
+  },
+  {
+   "name": "editMessage",
+   "method": "POST",
+   "path": "/edit-message"
+  },
+  {
+   "name": "pinMessage",
+   "method": "POST",
+   "path": "/pin-message"
+  },
+  {
+   "name": "starMessage",
+   "method": "POST",
+   "path": "/star-message"
+  },
+  {
+   "name": "readMessages",
+   "method": "POST",
+   "path": "/read-messages"
+  },
+  {
+   "name": "fetchHistory",
+   "method": "POST",
+   "path": "/fetch-history"
+  },
+  {
+   "name": "downloadMedia",
+   "method": "POST",
+   "path": "/download-media"
+  },
+  {
+   "name": "sendBroadcast",
+   "method": "POST",
+   "path": "/send-broadcast"
+  },
+  {
+   "name": "recursiveSendMessage",
+   "method": "POST",
+   "path": "/recursive-send-message"
+  },
+  {
+   "name": "recursiveSendImage",
+   "method": "POST",
+   "path": "/recursive-send-image"
+  },
+  {
+   "name": "cancelRecursiveMessage",
+   "method": "POST",
+   "path": "/cancel-recursive-message"
+  },
+  {
+   "name": "scheduleSendMessage",
+   "method": "POST",
+   "path": "/schedule-send-message"
+  },
+  {
+   "name": "scheduleSendImage",
+   "method": "POST",
+   "path": "/schedule-send-image"
+  },
+  {
+   "name": "listScheduledMessages",
+   "method": "GET",
+   "path": "/list-scheduled-messages"
+  },
+  {
+   "name": "cancelScheduledMessage",
+   "method": "POST",
+   "path": "/cancel-scheduled-message"
+  },
+  {
+   "name": "status",
+   "method": "GET",
+   "path": "/status"
+  },
+  {
+   "name": "getInfo",
+   "method": "GET",
+   "path": "/get-info"
+  },
+  {
+   "name": "getDeviceStats",
+   "method": "GET",
+   "path": "/get-device-stats"
+  },
+  {
+   "name": "getConfig",
+   "method": "GET",
+   "path": "/config"
+  },
+  {
+   "name": "setConfig",
+   "method": "POST",
+   "path": "/config"
+  },
+  {
+   "name": "qrCode",
+   "method": "GET",
+   "path": "/qr-code"
+  },
+  {
+   "name": "requestPairingCode",
+   "method": "POST",
+   "path": "/pairing-code"
+  },
+  {
+   "name": "checkNumber",
+   "method": "POST",
+   "path": "/check-number"
+  },
+  {
+   "name": "getProfilePicture",
+   "method": "POST",
+   "path": "/get-profile-picture"
+  },
+  {
+   "name": "updateProfilePicture",
+   "method": "POST",
+   "path": "/update-profile-picture"
+  },
+  {
+   "name": "removeProfilePicture",
+   "method": "POST",
+   "path": "/remove-profile-picture"
+  },
+  {
+   "name": "setProfileName",
+   "method": "POST",
+   "path": "/set-profile-name"
+  },
+  {
+   "name": "setProfileAbout",
+   "method": "POST",
+   "path": "/set-profile-about"
+  },
+  {
+   "name": "contactAbout",
+   "method": "POST",
+   "path": "/contact-about"
+  },
+  {
+   "name": "blockContact",
+   "method": "POST",
+   "path": "/block-contact"
+  },
+  {
+   "name": "blocklist",
+   "method": "POST",
+   "path": "/blocklist"
+  },
+  {
+   "name": "lidLookup",
+   "method": "POST",
+   "path": "/lid-lookup"
+  },
+  {
+   "name": "privacySettings",
+   "method": "POST",
+   "path": "/privacy-settings"
+  },
+  {
+   "name": "sendPresence",
+   "method": "POST",
+   "path": "/send-presence"
+  },
+  {
+   "name": "subscribePresence",
+   "method": "POST",
+   "path": "/subscribe-presence"
+  },
+  {
+   "name": "chatAction",
+   "method": "POST",
+   "path": "/chat-action"
+  },
+  {
+   "name": "chatEphemeral",
+   "method": "POST",
+   "path": "/chat-ephemeral"
+  },
+  {
+   "name": "getLabels",
+   "method": "GET",
+   "path": "/get-labels"
+  },
+  {
+   "name": "createLabel",
+   "method": "POST",
+   "path": "/create-label"
+  },
+  {
+   "name": "deleteLabel",
+   "method": "POST",
+   "path": "/delete-label"
+  },
+  {
+   "name": "addChatLabel",
+   "method": "POST",
+   "path": "/add-chat-label"
+  },
+  {
+   "name": "removeChatLabel",
+   "method": "POST",
+   "path": "/remove-chat-label"
+  },
+  {
+   "name": "rejectCall",
+   "method": "POST",
+   "path": "/reject-call"
+  },
+  {
+   "name": "createGroup",
+   "method": "POST",
+   "path": "/create-group"
+  },
+  {
+   "name": "getGroups",
+   "method": "GET",
+   "path": "/get-groups"
+  },
+  {
+   "name": "groupParticipantsUpdate",
+   "method": "POST",
+   "path": "/group-participants-update"
+  },
+  {
+   "name": "updateGroupPicture",
+   "method": "POST",
+   "path": "/update-group-picture"
+  },
+  {
+   "name": "groupSettings",
+   "method": "POST",
+   "path": "/group-settings"
+  },
+  {
+   "name": "groupInviteLink",
+   "method": "GET",
+   "path": "/group-invite-link"
+  },
+  {
+   "name": "revokeInviteLink",
+   "method": "POST",
+   "path": "/revoke-invite-link"
+  },
+  {
+   "name": "groupInfoByInviteLink",
+   "method": "GET",
+   "path": "/group-info-by-invite-link"
+  },
+  {
+   "name": "joinGroup",
+   "method": "POST",
+   "path": "/join-group"
+  },
+  {
+   "name": "leaveGroup",
+   "method": "POST",
+   "path": "/leave-group"
+  },
+  {
+   "name": "groupRequests",
+   "method": "POST",
+   "path": "/group-requests"
+  },
+  {
+   "name": "groupMemberAddMode",
+   "method": "POST",
+   "path": "/group-member-add-mode"
+  },
+  {
+   "name": "communityCreate",
+   "method": "POST",
+   "path": "/community-create"
+  },
+  {
+   "name": "communityGroups",
+   "method": "POST",
+   "path": "/community-groups"
+  },
+  {
+   "name": "sendStatus",
+   "method": "POST",
+   "path": "/send-status"
+  },
+  {
+   "name": "deleteStatus",
+   "method": "POST",
+   "path": "/delete-status"
+  },
+  {
+   "name": "channelCreate",
+   "method": "POST",
+   "path": "/channel-create"
+  },
+  {
+   "name": "channelInfo",
+   "method": "POST",
+   "path": "/channel-info"
+  },
+  {
+   "name": "channelFollow",
+   "method": "POST",
+   "path": "/channel-follow"
+  },
+  {
+   "name": "channelSend",
+   "method": "POST",
+   "path": "/channel-send"
+  },
+  {
+   "name": "channelReact",
+   "method": "POST",
+   "path": "/channel-react"
+  },
+  {
+   "name": "channelFollowers",
+   "method": "POST",
+   "path": "/channel-followers"
+  },
+  {
+   "name": "businessProfile",
+   "method": "POST",
+   "path": "/business-profile"
+  },
+  {
+   "name": "editBusinessProfile",
+   "method": "POST",
+   "path": "/edit-business-profile"
+  },
+  {
+   "name": "businessCoverPhoto",
+   "method": "POST",
+   "path": "/business-cover-photo"
+  },
+  {
+   "name": "logout",
+   "method": "POST",
+   "path": "/log-out"
+  }
+ ],
+ "account": [
+  {
+   "name": "list",
+   "path": "/api/devices/list"
+  },
+  {
+   "name": "create",
+   "path": "/api/devices/create"
+  },
+  {
+   "name": "restart",
+   "path": "/api/devices/restart"
+  },
+  {
+   "name": "delete",
+   "path": "/api/devices/delete"
+  },
+  {
+   "name": "changeToken",
+   "path": "/api/devices/change-token"
+  }
+ ]
+}

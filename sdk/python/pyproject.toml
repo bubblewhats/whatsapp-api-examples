@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bubblewhats"
+version = "1.0.0"
+description = "WhatsApp API SDK for BubbleWhats: send messages, media, buttons, lists and Pix, manage groups and verify signed webhooks."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "BubbleWhats" }]
+keywords = ["whatsapp", "whatsapp-api", "whatsapp-bot", "webhook", "sdk", "bubblewhats"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Operating System :: OS Independent"]
+
+[project.urls]
+Homepage = "https://bubblewhats.com"
+Documentation = "https://app.bubblewhats.com/documentation"
+Source = "https://github.com/bubblewhats/whatsapp-api-examples/tree/main/sdk/python"
+
+[tool.setuptools.package-data]
+bubblewhats = ["endpoints.json"]

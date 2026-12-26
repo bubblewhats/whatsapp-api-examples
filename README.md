@@ -48,6 +48,17 @@ Generate a webhook secret in the dashboard (plan settings or device security set
 
 Each event is a JSON `POST` with fields such as `fromNumber`, `messageType`, `body`, `caption`, `url` and `isGroup`. Media URLs stay available for 24 hours: download and store the file in your system.
 
+## SDKs and CLI
+
+- [sdk/node](sdk/node): Node.js 18+ SDK and the `bubblewhats` command, no dependencies.
+- [sdk/python](sdk/python): Python 3.9+ SDK, standard library only.
+
+Both have one method per API route, signed webhook verification and the Plan Token calls.
+
+```bash
+cd sdk/node && BUBBLEWHATS_ID=4507 BUBBLEWHATS_TOKEN=... node cli.js send 5511999999999 "Hello"
+```
+
 ## n8n
 
 Import [n8n/auto-reply.json](n8n/auto-reply.json) in n8n (Workflows > Import from file), replace `YOUR_DEVICE_ID` and `YOUR_DEVICE_TOKEN` in the "Send WhatsApp reply" node, and use the webhook URL of the first node as the device's `receiveMessagesWebhook`.

@@ -1,0 +1,18 @@
+{
+  "name": "bubblewhats",
+  "version": "1.0.0",
+  "description": "WhatsApp API SDK and CLI for BubbleWhats: send messages, media, buttons, lists and Pix, manage groups and verify signed webhooks.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "bin": { "bubblewhats": "./cli.js" },
+  "files": ["index.js", "index.d.ts", "cli.js", "endpoints.json", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["whatsapp", "whatsapp-api", "whatsapp-bot", "api", "webhook", "sdk", "cli", "bubblewhats"],
+  "homepage": "https://bubblewhats.com",
+  "repository": { "type": "git", "url": "git+https://github.com/bubblewhats/whatsapp-api-examples.git", "directory": "sdk/node" },
+  "license": "MIT",
+  "author": "BubbleWhats"
+}
