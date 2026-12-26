@@ -186,6 +186,10 @@ export class BubbleWhats {
   editBusinessProfile(params?: Params): Promise<ApiResponse>;
   /** POST /business-cover-photo */
   businessCoverPhoto(params?: Params): Promise<ApiResponse>;
+  /** POST /quick-reply */
+  quickReply(params?: Params): Promise<ApiResponse>;
+  /** POST /delete-quick-reply */
+  deleteQuickReply(params?: Params): Promise<ApiResponse>;
   /** POST /log-out */
   logout(params?: Params): Promise<ApiResponse>;
 }

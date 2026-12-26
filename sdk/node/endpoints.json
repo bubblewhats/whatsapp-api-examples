@@ -446,6 +446,16 @@
    "path": "/business-cover-photo"
   },
   {
+   "name": "quickReply",
+   "method": "POST",
+   "path": "/quick-reply"
+  },
+  {
+   "name": "deleteQuickReply",
+   "method": "POST",
+   "path": "/delete-quick-reply"
+  },
+  {
    "name": "logout",
    "method": "POST",
    "path": "/log-out"
