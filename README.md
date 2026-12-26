@@ -42,6 +42,10 @@ Set the device's `receiveMessagesWebhook` (device page > Device settings) to a p
 | Python 3.8+ | [python/webhook_server.py](python/webhook_server.py) |
 | PHP | [php/webhook.php](php/webhook.php) |
 
+### Signed webhooks
+
+Generate a webhook secret in the dashboard (plan settings or device security settings) and set `BUBBLEWHATS_WEBHOOK_SECRET`: the examples above reject deliveries whose `X-BubbleWhats-Signature` does not match. The signature is `sha256=` + HMAC-SHA256 of `"<X-BubbleWhats-Timestamp>.<raw body>"`. Failed deliveries (no answer, timeout, 5xx or 429) are retried after 10 s, 1 min and 5 min with the same `X-BubbleWhats-Delivery`. Details: [Webhook security](https://app.bubblewhats.com/documentation/webhooks/security).
+
 Each event is a JSON `POST` with fields such as `fromNumber`, `messageType`, `body`, `caption`, `url` and `isGroup`. Media URLs stay available for 24 hours: download and store the file in your system.
 
 ## n8n

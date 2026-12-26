@@ -1,9 +1,20 @@
 // Receive WhatsApp messages from BubbleWhats (Node 18+, no dependencies) and auto-reply.
 // Set the device's receiveMessagesWebhook to https://<your-domain>/webhooks/whatsapp
-// BUBBLEWHATS_ID=4507 BUBBLEWHATS_TOKEN=... node webhook-server.mjs
+// BUBBLEWHATS_ID=4507 BUBBLEWHATS_TOKEN=... BUBBLEWHATS_WEBHOOK_SECRET=whsec_... node webhook-server.mjs
 import { createServer } from 'node:http';
+import crypto from 'node:crypto';
 
-const { BUBBLEWHATS_ID: id, BUBBLEWHATS_TOKEN: token, PORT = 3000 } = process.env;
+const { BUBBLEWHATS_ID: id, BUBBLEWHATS_TOKEN: token, BUBBLEWHATS_WEBHOOK_SECRET: secret, PORT = 3000 } = process.env;
+
+// With a webhook secret set in the dashboard, every delivery is signed: check it before trusting the event.
+function validSignature(req, body) {
+  if (!secret) return true;
+  const timestamp = req.headers['x-bubblewhats-timestamp'] ?? '';
+  const signature = String(req.headers['x-bubblewhats-signature'] ?? '');
+  const expected = 'sha256=' + crypto.createHmac('sha256', secret).update(`${timestamp}.${body}`).digest('hex');
+  const recent = Math.abs(Date.now() / 1000 - Number(timestamp)) < 300;
+  return recent && signature.length === expected.length && crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
+}
 
 async function sendText(to, text) {
   await fetch(`https://${id}.bubblewhats.com/send-message`, {
@@ -18,6 +29,7 @@ createServer((req, res) => {
   let body = '';
   req.on('data', chunk => { body += chunk; });
   req.on('end', async () => {
+    if (!validSignature(req, body)) return res.writeHead(401).end();
     res.writeHead(200).end(); // answer first, then process
     let event;
     try { event = JSON.parse(body); } catch { return; }
