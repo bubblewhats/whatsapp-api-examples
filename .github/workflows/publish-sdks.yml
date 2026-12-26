@@ -1,0 +1,57 @@
+name: Publish SDKs
+
+# Run by hand (Actions > Publish SDKs > Run workflow) after bumping the version in
+# sdk/node/package.json and sdk/python/pyproject.toml.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Which package to publish
+        type: choice
+        options: [both, npm, pypi]
+        default: both
+
+permissions:
+  contents: read
+
+jobs:
+  npm:
+    if: inputs.target != 'pypi'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm provenance and trusted publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: node --test
+        working-directory: sdk/node
+      - run: npm publish --access public --provenance
+        working-directory: sdk/node
+        env:
+          # Only for the first release: afterwards npm trusted publishing (OIDC) needs no token.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  pypi:
+    if: inputs.target != 'npm'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write # PyPI trusted publishing, no token stored
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest
+        working-directory: sdk/python
+      - run: python -m pip install build && python -m build
+        working-directory: sdk/python
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: sdk/python/dist
