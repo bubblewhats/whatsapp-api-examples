@@ -1,0 +1,54 @@
+{
+  "name": "BubbleWhats: auto-reply to WhatsApp messages",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "bubblewhats", "responseMode": "onReceived", "options": {} },
+      "id": "a1f0c2d4-0001-4b6e-9a10-000000000001",
+      "name": "WhatsApp message received",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "bubblewhats"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false, "typeValidation": "loose" },
+          "conditions": [
+            { "id": "c1", "leftValue": "={{ $json.body.messageType }}", "rightValue": "text", "operator": { "type": "string", "operation": "equals" } },
+            { "id": "c2", "leftValue": "={{ $json.body.isGroup }}", "rightValue": false, "operator": { "type": "boolean", "operation": "false", "singleValue": true } }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1f0c2d4-0002-4b6e-9a10-000000000002",
+      "name": "Text from a contact?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR_DEVICE_ID.bubblewhats.com/send-message",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [ { "name": "Authorization", "value": "YOUR_DEVICE_TOKEN" } ] },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jid: $json.body.fromNumber, message: 'Thanks for your message! We will reply soon.' }) }}",
+        "options": {}
+      },
+      "id": "a1f0c2d4-0003-4b6e-9a10-000000000003",
+      "name": "Send WhatsApp reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, -20]
+    }
+  ],
+  "connections": {
+    "WhatsApp message received": { "main": [[{ "node": "Text from a contact?", "type": "main", "index": 0 }]] },
+    "Text from a contact?": { "main": [[{ "node": "Send WhatsApp reply", "type": "main", "index": 0 }], []] }
+  },
+  "settings": { "executionOrder": "v1" }
+}
