@@ -1,6 +1,6 @@
 {
   "name": "bubblewhats",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "WhatsApp API SDK and CLI for BubbleWhats: send messages, media, buttons, lists and Pix, manage groups and verify signed webhooks.",
   "type": "module",
   "main": "./index.js",

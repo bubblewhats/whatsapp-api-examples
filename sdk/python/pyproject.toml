@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bubblewhats"
-version = "1.0.0"
+version = "1.0.1"
 description = "WhatsApp API SDK for BubbleWhats: send messages, media, buttons, lists and Pix, manage groups and verify signed webhooks."
 readme = "README.md"
 requires-python = ">=3.9"

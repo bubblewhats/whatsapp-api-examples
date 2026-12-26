@@ -17,7 +17,7 @@ import urllib.request
 from importlib import resources
 
 __all__ = ["BubbleWhats", "BubbleWhatsAccount", "BubbleWhatsError", "verify_webhook", "ENDPOINTS"]
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 ENDPOINTS = json.loads(resources.files(__package__).joinpath("endpoints.json").read_text("utf-8"))
 APP_URL = "https://app.bubblewhats.com"

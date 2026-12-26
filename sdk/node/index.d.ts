@@ -38,8 +38,6 @@ export class BubbleWhats {
   sendButtons(params?: Params): Promise<ApiResponse>;
   /** POST /send-list */
   sendList(params?: Params): Promise<ApiResponse>;
-  /** POST /send-carousel */
-  sendCarousel(params?: Params): Promise<ApiResponse>;
   /** POST /send-pix-copy-paste */
   sendPixCopyPaste(params?: Params): Promise<ApiResponse>;
   /** POST /send-payment-request */

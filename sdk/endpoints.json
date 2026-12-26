@@ -76,11 +76,6 @@
    "path": "/send-list"
   },
   {
-   "name": "sendCarousel",
-   "method": "POST",
-   "path": "/send-carousel"
-  },
-  {
    "name": "sendPixCopyPaste",
    "method": "POST",
    "path": "/send-pix-copy-paste"
