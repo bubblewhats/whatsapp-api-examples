@@ -32,9 +32,7 @@ jobs:
         working-directory: sdk/node
       - run: npm publish --access public --provenance
         working-directory: sdk/node
-        env:
-          # Only for the first release: afterwards npm trusted publishing (OIDC) needs no token.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        # No token: npm trusted publishing (OIDC) authenticates this workflow.
 
   pypi:
     if: inputs.target != 'npm'
